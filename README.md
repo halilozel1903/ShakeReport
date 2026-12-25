@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/ShakeReport/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/ShakeReport/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/ShakeReport"><img src="https://jitpack.io/v/halilozel1903/ShakeReport.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -29,6 +29,14 @@ Captured from the sample app on an Android emulator by CI.
 | The app | Report screen | Mark up | Dark mode |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/home-light.png" alt="Sample cart screen with a wrong total" width="260"> | <img src="docs/screenshots/report-light.png" alt="Report screen with screenshot, description, logs and device info" width="260"> | <img src="docs/screenshots/annotate-light.png" alt="Markup editor with pen colors" width="260"> | <img src="docs/screenshots/report-dark.png" alt="Report screen in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/annotate-dark.png" alt="Markup editor with pen colors, in dark mode" width="260"> <img src="docs/screenshots/home-dark.png" alt="Sample cart screen with a wrong total, in dark mode" width="260">
+
+</details>
 
 ## Why
 
@@ -65,9 +73,9 @@ Then the dependency, ideally only for the builds testers use:
 
 ```kotlin
 dependencies {
-    debugImplementation("com.github.halilozel1903.ShakeReport:shakereport:1.0.0")
+    debugImplementation("com.github.halilozel1903.ShakeReport:shakereport:1.1.0")
     // or for a "beta" build type / flavor:
-    // "betaImplementation"("com.github.halilozel1903.ShakeReport:shakereport:1.0.0")
+    // "betaImplementation"("com.github.halilozel1903.ShakeReport:shakereport:1.1.0")
 }
 ```
 
@@ -220,9 +228,20 @@ val text = ReportFormatter(subjectPrefix = "[Beta]").format(report, includeLogs 
 | `shakereport` | Android: auto-install, sensor, screenshot, device info and logcat collection, Compose report screen, share sheet |
 | `sample` | A small shop app with a wrong total to report |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 · Coroutines · PixelCopy · FileProvider · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 · Coroutines · PixelCopy · FileProvider · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
